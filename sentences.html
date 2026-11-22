@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="あいさつや旅行で役立つ、初心者向けイタリア語の例文集。">
+  <title>例文集 | ciao!</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="sentences">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="ciao! トップページ">
+      <span class="brand-mark">c</span><span>ciao<span class="brand-dot">!</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">メニュー</button>
+    <nav class="site-nav" id="site-nav" aria-label="メインナビゲーション">
+      <a href="index.html">ホーム</a>
+      <a href="vocab.html">単語帳</a>
+      <a class="active" href="sentences.html" aria-current="page">例文集</a>
+      <a href="grammar.html">文法</a>
+      <a href="conjugations.html">活用形</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-heading section-wrap">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> FRASI UTILI</p>
+      <h1>例文集<span class="heading-period">.</span></h1>
+      <p>短いフレーズから、イタリア語らしい表現にふれてみましょう。</p>
+    </section>
+
+    <section class="sentence-section section-wrap">
+      <div class="sentence-toolbar">
+        <label class="search-box">
+          <span class="sr-only">例文を検索</span>
+          <span aria-hidden="true">⌕</span>
+          <input id="sentence-search" type="search" placeholder="例文や意味で検索..." autocomplete="off">
+        </label>
+        <div class="category-pills" id="sentence-categories" aria-label="例文のカテゴリ"></div>
+      </div>
+      <div class="sentence-list" id="sentence-list" aria-live="polite"></div>
+      <p class="speech-status" id="speech-status" role="status" aria-live="polite"></p>
+      <p class="empty-state" id="sentence-empty" hidden>見つかりませんでした。検索語やカテゴリを変えてみてください。</p>
+    </section>
+
+    <section class="tip-strip section-wrap sentence-tip">
+      <span class="tip-icon" aria-hidden="true">✦</span>
+      <p><strong>声に出してみよう</strong><br>まずはイタリア語をゆっくり声に出して、リズムや音に慣れてみましょう。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="index.html">ciao<span>!</span></a>
+    <p>Un po' d'italiano ogni giorno.</p>
+    <small>© 2026 ciao! Italian for beginners</small>
+  </footer>
+</body>
+</html>

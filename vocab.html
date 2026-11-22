@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="品詞やテーマから探せる、初心者向けイタリア語単語帳。">
+  <title>単語帳 | ciao!</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="vocab">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="ciao! トップページ">
+      <span class="brand-mark">c</span><span>ciao<span class="brand-dot">!</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">メニュー</button>
+    <nav class="site-nav" id="site-nav" aria-label="メインナビゲーション">
+      <a href="index.html">ホーム</a>
+      <a class="active" href="vocab.html" aria-current="page">単語帳</a>
+      <a href="sentences.html">例文集</a>
+      <a href="grammar.html">文法</a>
+      <a href="conjugations.html">活用形</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-heading section-wrap">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> VOCABOLARIO</p>
+      <h1>単語帳<span class="heading-period">.</span></h1>
+      <p>品詞やテーマから、イタリア語の単語を見つけましょう。</p>
+    </section>
+
+    <section class="vocab-section section-wrap">
+      <div class="vocab-toolbar">
+        <label class="search-box">
+          <span class="sr-only">単語を検索</span>
+          <span aria-hidden="true">⌕</span>
+          <input id="vocab-search" type="search" placeholder="単語や意味で検索..." autocomplete="off">
+        </label>
+        <fieldset class="display-control">
+          <legend>表示</legend>
+          <button type="button" class="display-button" data-display="both" aria-pressed="true">両方</button>
+          <button type="button" class="display-button" data-display="italian" aria-pressed="false">イタリア語</button>
+          <button type="button" class="display-button" data-display="japanese" aria-pressed="false">日本語</button>
+        </fieldset>
+      </div>
+
+      <div class="filter-row">
+        <label for="part-filter">品詞</label>
+        <select id="part-filter">
+          <option value="all">すべての品詞</option>
+        </select>
+        <label for="topic-filter">テーマ</label>
+        <select id="topic-filter">
+          <option value="all">すべてのテーマ</option>
+        </select>
+        <span class="result-count" id="vocab-count" aria-live="polite"></span>
+      </div>
+
+      <p class="learned-status" id="learned-status" role="status" aria-live="polite">「覚えたよ」を押すと単語が小さくなり、状態はこのブラウザに保存されます。</p>
+      <div class="word-grid" id="word-list" aria-live="polite"></div>
+      <p class="speech-status" id="speech-status" role="status" aria-live="polite"></p>
+      <p class="empty-state" id="vocab-empty" hidden>見つかりませんでした。検索語やカテゴリを変えてみてください。</p>
+    </section>
+
+    <section class="tip-strip section-wrap">
+      <span class="tip-icon" aria-hidden="true">✦</span>
+      <p><strong>ちょこっとメモ</strong><br>イタリア語の名詞には男性名詞・女性名詞があります。冠詞といっしょに覚えるのがおすすめです。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="index.html">ciao<span>!</span></a>
+    <p>Un po' d'italiano ogni giorno.</p>
+    <small>© 2026 ciao! Italian for beginners</small>
+  </footer>
+</body>
+</html>
