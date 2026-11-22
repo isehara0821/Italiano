@@ -27,9 +27,9 @@ body {
 }
 
 a { color: inherit; text-decoration: none; }
-button, input, select { font: inherit; }
+button, input, select, textarea { font: inherit; }
 button, a, select { -webkit-tap-highlight-color: transparent; }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
   outline: 3px solid #9dbd8f;
   outline-offset: 3px;
 }
@@ -182,6 +182,21 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .quote-band { padding: 27px 20px 29px; background: #eaf0e7; color: #738171; text-align: center; }
 .quote-band p { margin: 0; font-size: 11px; }
 .quote-band .quote-italian { margin-bottom: 1px; color: var(--green-800); font-family: var(--serif); font-size: 17px; font-style: italic; }
+.translator-section { padding-top: 34px; padding-bottom: 38px; }
+.translator-section .eyebrow { margin-bottom: 8px; }
+.translator-panel { padding: 22px 24px; border: 1px solid var(--line); border-radius: 6px; background: #f3f7f2; }
+.translator-panel h2 { margin: 0; color: var(--green-950); font-size: 20px; font-weight: 600; }
+.translator-description { margin: 4px 0 15px; color: #778179; font-size: 11px; }
+.translator-form { display: grid; justify-items: start; gap: 8px; }
+.translator-form label { color: #647169; font-size: 10px; font-weight: 600; }
+.translator-form textarea { width: 100%; min-height: 84px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px; background: white; color: var(--ink); font-size: 12px; line-height: 1.7; resize: vertical; }
+.translator-form .button { min-height: 40px; }
+.translator-disclosure { margin: 11px 0 0; color: #89938b; font-size: 9px; line-height: 1.8; }
+.translator-disclosure a { color: var(--green-800); text-decoration: underline; }
+.translator-status { min-height: 0; margin: 8px 0 0; color: #9a574c; font-size: 10px; }
+.translator-result { margin-top: 13px; padding: 12px 14px; border-radius: 4px; background: white; }
+.translator-result span { color: #839087; font-size: 9px; font-weight: 700; }
+.translator-result p { margin: 4px 0 0; color: var(--green-900); font-family: var(--serif); font-size: 18px; overflow-wrap: anywhere; }
 .site-footer { display: flex; min-height: 92px; align-items: center; justify-content: space-between; gap: 20px; max-width: 1040px; margin: auto; padding: 20px 34px; }
 .footer-brand { color: var(--green-900); font-family: var(--serif); font-size: 20px; font-weight: 700; letter-spacing: -1px; }
 .site-footer p, .site-footer small { margin: 0; color: #89928a; font-size: 9px; }
@@ -205,6 +220,20 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .filter-row label { color: #647169; font-size: 10px; font-weight: 600; }
 .filter-row select { min-width: 130px; height: 34px; padding: 0 29px 0 10px; border: 1px solid var(--line); border-radius: 4px; background: white; color: #526057; font-size: 10px; }
 .result-count { margin-left: auto; color: #89938b; font-size: 10px; }
+.vocab-quiz { margin: 0 0 18px; padding: 17px 19px; border: 1px solid #dfe8dc; border-radius: 5px; background: #f3f7f1; }
+.vocab-quiz-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.vocab-quiz-heading h2 { margin: 0; color: var(--green-900); font-size: 15px; font-weight: 600; }
+.vocab-quiz-heading p { margin: 2px 0 0; color: #778179; font-size: 10px; }
+.vocab-quiz-heading .button { min-height: 38px; flex: 0 0 auto; padding: 0 14px; font-size: 10px; }
+.quiz-card { margin-top: 15px; padding: 15px; border: 1px solid var(--line); border-radius: 4px; background: white; text-align: center; }
+.quiz-prompt, .quiz-hint { margin: 0; color: #839087; font-size: 10px; }
+.quiz-hint { margin-top: 4px; color: var(--green-700); }
+.quiz-japanese { margin: 5px 0 0; color: var(--ink); font-size: 20px; font-weight: 600; }
+.quiz-italian { margin: 6px 0 0; color: var(--green-900); font-family: var(--serif); font-size: 24px; font-weight: 600; }
+.quiz-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 13px; }
+.quiz-action-button { min-height: 34px; padding: 5px 12px; border: 1px solid #dfe8dc; border-radius: 4px; background: #f7f9f5; color: var(--green-800); cursor: pointer; font-size: 10px; }
+.quiz-action-button:hover { border-color: var(--green-800); }
+.quiz-status { margin: 8px 0 0; color: #748078; font-size: 10px; }
 .conjugation-section { padding-top: 12px; padding-bottom: 20px; }
 .conjugation-verb-picker { display: grid; grid-template-columns: auto minmax(0, 320px); align-items: center; gap: 12px; margin-bottom: 24px; color: #647169; font-size: 11px; font-weight: 600; }
 .conjugation-verb-picker select { min-width: 0; height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 4px; background: white; color: var(--green-900); }
@@ -309,6 +338,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .welcome h2 { font-size: 21px; }
   .welcome-note { margin-top: 13px; }
   .mobile-break { display: block; }
+  .translator-section { padding-top: 27px; padding-bottom: 30px; }
+  .translator-panel { padding: 17px; }
   .learning-cards { gap: 11px; padding-top: 10px; padding-bottom: 45px; }
   .learning-card { min-height: 185px; padding: 18px 15px; }
   .learning-card p { font-size: 10px; }
@@ -323,6 +354,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .filter-row { flex-wrap: wrap; gap: 7px; }
   .filter-row select { min-width: 0; flex: 1; }
   .filter-row label:nth-of-type(2) { margin-left: 5px; }
+  .vocab-quiz { padding: 14px; }
+  .vocab-quiz-heading { align-items: stretch; flex-direction: column; gap: 10px; }
+  .vocab-quiz-heading .button { align-self: flex-start; }
   .conjugation-verb-picker { grid-template-columns: 1fr; gap: 5px; margin-bottom: 20px; }
   .grammar-conjugation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .grammar-verb-grid { grid-template-columns: 1fr; }

@@ -47,6 +47,25 @@
       </div>
     </section>
 
+    <section class="translator-section section-wrap" aria-labelledby="translator-title">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> TRADUZIONE</p>
+      <div class="translator-panel">
+        <h2 id="translator-title">日本語をイタリア語に翻訳</h2>
+        <p class="translator-description">単語や短い文章を入力してください。</p>
+        <form class="translator-form" id="translation-form">
+          <label for="translation-input">日本語</label>
+          <textarea id="translation-input" rows="3" placeholder="例：今日はいい天気です。" required></textarea>
+          <button type="submit" class="button button-primary" id="translation-submit">翻訳する</button>
+        </form>
+        <p class="translator-disclosure">入力文は翻訳のためMyMemoryに送信されます。匿名利用は1日5,000文字まで、1回500バイトまでです。<a href="https://mymemory.translated.net/terms-and-conditions" target="_blank" rel="noopener noreferrer">利用規約</a></p>
+        <p class="translator-status" id="translation-status" role="status" aria-live="polite"></p>
+        <div class="translator-result" id="translation-output" hidden>
+          <span>イタリア語</span>
+          <p id="translation-result" lang="it"></p>
+        </div>
+      </div>
+    </section>
+
     <section class="welcome section-wrap">
       <div>
         <p class="eyebrow">BENVENUTI!</p>

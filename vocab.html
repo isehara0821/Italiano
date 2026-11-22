@@ -57,6 +57,28 @@
         <span class="result-count" id="vocab-count" aria-live="polite"></span>
       </div>
 
+      <section class="vocab-quiz" aria-labelledby="vocab-quiz-title">
+        <div class="vocab-quiz-heading">
+          <div>
+            <h2 id="vocab-quiz-title">ランダムテスト</h2>
+            <p>「覚えたよ」にしていない単語から、日本語をヒントに出題します。</p>
+          </div>
+          <button type="button" class="button button-primary" id="quiz-random">ランダムに出題</button>
+        </div>
+        <div class="quiz-card" id="quiz-card" aria-live="polite" hidden>
+          <p class="quiz-prompt">この日本語のイタリア語を思い出してみましょう。</p>
+          <p class="quiz-hint" id="quiz-hint"></p>
+          <p class="quiz-japanese" id="quiz-japanese"></p>
+          <p class="quiz-italian" id="quiz-italian" hidden></p>
+          <div class="quiz-actions">
+            <button type="button" class="quiz-action-button" id="quiz-reveal">答えを見る</button>
+            <button type="button" class="quiz-action-button" id="quiz-learned" hidden>覚えたよ</button>
+            <button type="button" class="quiz-action-button" id="quiz-next" hidden>次の単語</button>
+          </div>
+        </div>
+        <p class="quiz-status" id="quiz-status" role="status" aria-live="polite"></p>
+      </section>
+
       <p class="learned-status" id="learned-status" role="status" aria-live="polite">「覚えたよ」を押すと単語が小さくなり、状態はこのブラウザに保存されます。</p>
       <div class="word-grid" id="word-list" aria-live="polite"></div>
       <p class="speech-status" id="speech-status" role="status" aria-live="polite"></p>

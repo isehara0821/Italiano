@@ -21,6 +21,24 @@ const words = [
   { italian: "buono", japanese: "おいしい・よい", part: "形容詞", topic: "基本" },
   { italian: "piccolo", japanese: "小さい", part: "形容詞", topic: "基本" },
   { italian: "grande", japanese: "大きい", part: "形容詞", topic: "基本" },
+  { italian: "il colore", japanese: "色", part: "名詞", topic: "色" },
+  { italian: "rosso", japanese: "赤い（男性形）", part: "形容詞", topic: "色" },
+  { italian: "rossa", japanese: "赤い（女性形）", part: "形容詞", topic: "色" },
+  { italian: "giallo", japanese: "黄色い（男性形）", part: "形容詞", topic: "色" },
+  { italian: "gialla", japanese: "黄色い（女性形）", part: "形容詞", topic: "色" },
+  { italian: "verde", japanese: "緑色の", part: "形容詞", topic: "色" },
+  { italian: "blu", japanese: "青い", part: "形容詞", topic: "色" },
+  { italian: "azzurro", japanese: "水色の（男性形）", part: "形容詞", topic: "色" },
+  { italian: "azzurra", japanese: "水色の（女性形）", part: "形容詞", topic: "色" },
+  { italian: "nero", japanese: "黒い（男性形）", part: "形容詞", topic: "色" },
+  { italian: "nera", japanese: "黒い（女性形）", part: "形容詞", topic: "色" },
+  { italian: "bianco", japanese: "白い（男性形）", part: "形容詞", topic: "色" },
+  { italian: "bianca", japanese: "白い（女性形）", part: "形容詞", topic: "色" },
+  { italian: "grigio", japanese: "灰色の（男性形）", part: "形容詞", topic: "色" },
+  { italian: "grigia", japanese: "灰色の（女性形）", part: "形容詞", topic: "色" },
+  { italian: "arancione", japanese: "オレンジ色の", part: "形容詞", topic: "色" },
+  { italian: "rosa", japanese: "ピンク色の", part: "形容詞", topic: "色" },
+  { italian: "viola", japanese: "紫色の", part: "形容詞", topic: "色" },
   { italian: "la stazione", japanese: "駅", part: "名詞", topic: "旅行" },
   { italian: "il biglietto", japanese: "切符", part: "名詞", topic: "旅行" },
   { italian: "dov'è?", japanese: "どこですか？", part: "表現", topic: "旅行" },
@@ -52,7 +70,22 @@ const words = [
   { italian: "il minuto", japanese: "分", part: "名詞", topic: "時間" },
   { italian: "il tempo", japanese: "時間・天気", part: "名詞", topic: "時間" },
   { italian: "la casa", japanese: "家", part: "名詞", topic: "家" },
-  { italian: "la famiglia", japanese: "家族", part: "名詞", topic: "家" },
+  { italian: "la famiglia", japanese: "家族", part: "名詞", topic: "家族" },
+  { italian: "il padre", japanese: "父", part: "名詞", topic: "家族" },
+  { italian: "la madre", japanese: "母", part: "名詞", topic: "家族" },
+  { italian: "i genitori", japanese: "両親", part: "名詞", topic: "家族" },
+  { italian: "il figlio", japanese: "息子", part: "名詞", topic: "家族" },
+  { italian: "la figlia", japanese: "娘", part: "名詞", topic: "家族" },
+  { italian: "il fratello", japanese: "兄・弟", part: "名詞", topic: "家族" },
+  { italian: "la sorella", japanese: "姉・妹", part: "名詞", topic: "家族" },
+  { italian: "il nonno", japanese: "祖父", part: "名詞", topic: "家族" },
+  { italian: "la nonna", japanese: "祖母", part: "名詞", topic: "家族" },
+  { italian: "lo zio", japanese: "おじ", part: "名詞", topic: "家族" },
+  { italian: "la zia", japanese: "おば", part: "名詞", topic: "家族" },
+  { italian: "il nipote", japanese: "おい・孫（男性）", part: "名詞", topic: "家族" },
+  { italian: "la nipote", japanese: "めい・孫（女性）", part: "名詞", topic: "家族" },
+  { italian: "il marito", japanese: "夫", part: "名詞", topic: "家族" },
+  { italian: "la moglie", japanese: "妻", part: "名詞", topic: "家族" },
   { italian: "l'amico", japanese: "男友だち", part: "名詞", topic: "人" },
   { italian: "l'amica", japanese: "女友だち", part: "名詞", topic: "人" },
   { italian: "la persona", japanese: "人", part: "名詞", topic: "人" },
@@ -89,6 +122,9 @@ const words = [
   { italian: "la sedia", japanese: "椅子", part: "名詞", topic: "家" },
   { italian: "la porta", japanese: "ドア", part: "名詞", topic: "家" },
   { italian: "la finestra", japanese: "窓", part: "名詞", topic: "家" },
+  { italian: "il divano", japanese: "ソファ", part: "名詞", topic: "家" },
+  { italian: "il frigorifero", japanese: "冷蔵庫", part: "名詞", topic: "家" },
+  { italian: "la lavatrice", japanese: "洗濯機", part: "名詞", topic: "家" },
   { italian: "il denaro", japanese: "お金", part: "名詞", topic: "買いもの" },
   { italian: "la lingua", japanese: "言語・舌", part: "名詞", topic: "会話" },
   { italian: "uno", japanese: "1", part: "数詞", topic: "数字" },
@@ -372,6 +408,65 @@ const sentences = [
 
 const page = document.body.dataset.page;
 
+function setupTranslator() {
+  const form = document.querySelector("#translation-form");
+  if (!form) return;
+
+  const input = document.querySelector("#translation-input");
+  const button = document.querySelector("#translation-submit");
+  const status = document.querySelector("#translation-status");
+  const output = document.querySelector("#translation-output");
+  const result = document.querySelector("#translation-result");
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    output.hidden = true;
+    result.textContent = "";
+    const japanese = input.value.trim();
+    if (!japanese) {
+      status.textContent = "日本語を入力してください。";
+      return;
+    }
+
+    if (new TextEncoder().encode(japanese).length > 500) {
+      status.textContent = "入力は500バイト以内にしてください。";
+      return;
+    }
+
+    button.disabled = true;
+    status.textContent = "翻訳しています...";
+
+    try {
+      const params = new URLSearchParams({ q: japanese, langpair: "ja|it" });
+      const response = await fetch(`https://api.mymemory.translated.net/get?${params.toString()}`);
+      if (!response.ok) {
+        throw new Error("翻訳サービスに接続できませんでした。時間をおいて再度お試しください。");
+      }
+
+      const data = await response.json();
+      if (data.quotaFinished) {
+        throw new Error("MyMemoryの本日の利用上限に達しました。");
+      }
+      if (data.responseStatus !== 200 || !data.responseData ||
+          typeof data.responseData.translatedText !== "string" ||
+          !data.responseData.translatedText.trim()) {
+        const details = typeof data.responseDetails === "string" ? data.responseDetails.trim() : "";
+        throw new Error(details || "翻訳結果を取得できませんでした。");
+      }
+
+      result.textContent = data.responseData.translatedText;
+      output.hidden = false;
+      status.textContent = "翻訳しました。";
+    } catch (error) {
+      status.textContent = error instanceof Error
+        ? `翻訳に失敗しました。${error.message}`
+        : "翻訳に失敗しました。ネットワーク接続を確認してください。";
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+
 function setupMenu() {
   const toggle = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".site-nav");
@@ -425,10 +520,16 @@ function setupVocab() {
   const count = document.querySelector("#vocab-count");
   const empty = document.querySelector("#vocab-empty");
   const learnedStatus = document.querySelector("#learned-status");
+  const quizCard = document.querySelector("#quiz-card");
+  const quizHint = document.querySelector("#quiz-hint");
+  const quizJapanese = document.querySelector("#quiz-japanese");
+  const quizItalian = document.querySelector("#quiz-italian");
+  const quizStatus = document.querySelector("#quiz-status");
   const learnedStorageKey = "ciao-learned-words-v1";
   const knownWords = new Set(words.map((word) => word.italian));
   let learnedWords = new Set();
   let display = "both";
+  let quizWord = null;
 
   try {
     const savedWords = localStorage.getItem(learnedStorageKey);
@@ -450,15 +551,18 @@ function setupVocab() {
     topicFilter.add(new Option(topic, topic));
   });
 
-  function render() {
+  function getFilteredWords() {
     const query = search.value.trim().toLocaleLowerCase();
-    const filtered = words.filter((word) => {
+    return words.filter((word) => {
       const matchesQuery = `${word.italian} ${word.japanese}`.toLocaleLowerCase().includes(query);
       return matchesQuery &&
         (partFilter.value === "all" || word.part === partFilter.value) &&
         (topicFilter.value === "all" || word.topic === topicFilter.value);
     });
+  }
 
+  function render() {
+    const filtered = getFilteredWords();
     const grouped = new Map();
     filtered.forEach((word) => {
       if (!grouped.has(word.topic)) grouped.set(word.topic, []);
@@ -490,6 +594,53 @@ function setupVocab() {
     empty.hidden = filtered.length !== 0;
   }
 
+  function drawRandomWord() {
+    let candidates = getFilteredWords().filter((word) => !learnedWords.has(word.italian));
+    if (quizWord && candidates.length > 1) {
+      candidates = candidates.filter((word) => word.italian !== quizWord.italian);
+    }
+
+    if (candidates.length === 0) {
+      quizWord = null;
+      quizCard.hidden = true;
+      quizStatus.textContent = "条件に合う未習得の単語がありません。検索語やテーマを変えてください。";
+      return;
+    }
+
+    quizWord = candidates[Math.floor(Math.random() * candidates.length)];
+    quizHint.textContent = `${quizWord.part}・${quizWord.topic}`;
+    quizJapanese.textContent = quizWord.japanese;
+    quizItalian.textContent = quizWord.italian;
+    quizItalian.hidden = true;
+    quizCard.hidden = false;
+    quizStatus.textContent = "";
+    document.querySelector("#quiz-reveal").hidden = false;
+    document.querySelector("#quiz-learned").hidden = true;
+    document.querySelector("#quiz-next").hidden = true;
+  }
+
+  document.querySelector("#quiz-random").addEventListener("click", drawRandomWord);
+  document.querySelector("#quiz-reveal").addEventListener("click", () => {
+    if (!quizWord) return;
+    quizItalian.hidden = false;
+    document.querySelector("#quiz-reveal").hidden = true;
+    document.querySelector("#quiz-learned").hidden = false;
+    document.querySelector("#quiz-next").hidden = false;
+  });
+  document.querySelector("#quiz-next").addEventListener("click", drawRandomWord);
+  document.querySelector("#quiz-learned").addEventListener("click", () => {
+    if (!quizWord) return;
+    learnedWords.add(quizWord.italian);
+    try {
+      localStorage.setItem(learnedStorageKey, JSON.stringify([...learnedWords]));
+      learnedStatus.textContent = `「${quizWord.italian}」を覚えた単語にしました。`;
+    } catch {
+      learnedStatus.textContent = "状態を変更しましたが、このブラウザには保存できませんでした。";
+    }
+    render();
+    drawRandomWord();
+  });
+
   list.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-learn]");
     if (!button) return;
@@ -510,6 +661,7 @@ function setupVocab() {
       learnedStatus.textContent = "状態を変更しましたが、このブラウザには保存できませんでした。";
     }
     render();
+    if (quizWord && learnedWords.has(quizWord.italian)) drawRandomWord();
   });
 
   document.querySelectorAll(".display-button").forEach((button) => {
@@ -666,6 +818,7 @@ function setupSentences() {
 
 setupMenu();
 setupSpeech();
+if (page === "home") setupTranslator();
 if (page === "vocab") {
   setupVocab();
 }
