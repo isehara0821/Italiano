@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="andare、essereなど、よく使うイタリア語の不規則動詞の活用形を学べます。">
+  <title>活用形 | ciao!</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="conjugations">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="ciao! トップページ">
+      <span class="brand-mark">c</span><span>ciao<span class="brand-dot">!</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">メニュー</button>
+    <nav class="site-nav" id="site-nav" aria-label="メインナビゲーション">
+      <a href="index.html">ホーム</a>
+      <a href="vocab.html">単語帳</a>
+      <a href="sentences.html">例文集</a>
+      <a href="grammar.html">文法</a>
+      <a class="active" href="conjugations.html" aria-current="page">活用形</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-heading section-wrap">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> CONIUGAZIONI</p>
+      <h1>活用形<span class="heading-period">.</span></h1>
+      <p>よく使う不規則動詞を選び、人称と時制ごとの形を確認しましょう。</p>
+    </section>
+
+    <section class="conjugation-section section-wrap" aria-labelledby="conjugation-title">
+      <label class="conjugation-verb-picker" for="verb-select">
+        <span>動詞を選ぶ</span>
+        <select id="verb-select"></select>
+      </label>
+
+      <div class="conjugation-intro">
+        <p class="eyebrow">VERBO IRREGOLARE</p>
+        <h2 id="conjugation-title"><span id="conjugation-verb-title">andare</span> <span id="conjugation-verb-meaning">— 行く</span></h2>
+        <p>時制を切り替えると、6人称の活用が表示されます。</p>
+      </div>
+
+      <div class="category-pills conjugation-tabs" id="conjugation-tense-tabs" role="group" aria-label="活用する時制"></div>
+      <p class="conjugation-note" id="conjugation-note" aria-live="polite"></p>
+      <div class="conjugation-display" id="conjugation-table" aria-live="polite"></div>
+      <p class="conjugation-footnote">近過去の過去分詞は、essereを使う場合に主語の性・数に合わせます。potere・volere・dovereが別の動詞と使われる場合、助動詞はその動詞に応じて変わることがあります。</p>
+    </section>
+
+    <section class="tip-strip section-wrap">
+      <span class="tip-icon" aria-hidden="true">✦</span>
+      <p><strong>活用のヒント</strong><br>まずは現在形から声に出して練習し、少しずつ過去や未来の形にも慣れていきましょう。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="index.html">ciao<span>!</span></a>
+    <p>Un po' d'italiano ogni giorno.</p>
+    <small>© 2026 ciao! Italian for beginners</small>
+  </footer>
+</body>
+</html>
